@@ -22,6 +22,7 @@
       <button data-view="week"><span class="ico">▦</span>План недели</button>
       <button data-view="month"><span class="ico">▣</span>План месяца</button>
       <button data-view="upload"><span class="ico">↥</span>Добавить задание<span class="badge">ИИ</span></button>
+      <button data-view="pet"><span class="ico">♥</span>Питомец</button>
       
     </nav></div>
     <div class="sidebar-bottom">
@@ -57,6 +58,10 @@
       <div class="grid upload-layout"><article class="card upload-card"><div class="dropzone" id="dropzone"><div class="upload-icon">↥</div><h2>Перетащи файл сюда</h2><p>Подойдёт PDF, документ Word, фото задания или скриншот.</p><label class="btn primary" for="assignment-file">Выбрать файл</label><input id="assignment-file" type="file" accept=".pdf,.doc,.docx,.txt,.md,.png,.jpg,.jpeg,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*"><div class="file-types">PDF, DOCX, TXT, JPG или PNG · до 8 МБ</div><div id="selected-file" class="selected-file" hidden></div></div><label class="form-label" for="assignment-notes">Можно добавить пояснение</label><textarea id="assignment-notes" class="form-control" rows="3" placeholder="Что важно учесть? Например, сколько времени есть на учёбу."></textarea><div class="upload-controls"><button class="btn primary" id="analyze-assignment" disabled>✦ Разобрать задание</button><span id="analysis-state" class="form-hint"></span></div><div id="analysis-error" class="inline-error" hidden></div><div id="analysis-review" class="analysis-review" hidden></div><p class="form-hint privacy-disclosure">После нажатия «Разобрать» файл отправляется в ИИ-сервис для чтения задания. Не прикрепляй документы с паролями или личными данными.</p></article>
         <article class="card steps"><div class="eyebrow">КАК ЭТО РАБОТАЕТ</div><h2>Из файла — в готовый план</h2><div class="step"><div class="step-num">1</div><div><b>Загрузи условие</b><p>Можно прикрепить PDF, DOCX или фото.</p></div></div><div class="step"><div class="step-num">2</div><div><b>Темпо выделит главное</b><p>Предмет, дату, требования и примерное время.</p></div></div><div class="step"><div class="step-num">3</div><div><b>Проверь и исправь</b><p>Дедлайн не попадёт в календарь, пока ты его не подтвердишь.</p></div></div><div class="step"><div class="step-num">4</div><div><b>Работай по шагам</b><p>Большой проект будет разбит на части по разным дням.</p></div></div><div class="privacy-note">✦ Файлы задания и фотоотчёты хранятся приватно в твоём аккаунте.</div></article></div>
     </section>
+    <section class="view" id="pet">
+      <div class="heading-row"><div><div class="eyebrow">РАСТЁМ ВМЕСТЕ</div><h1>Твой питомец</h1><p class="sub">Касайся пикселя, заботься о нём и открывай новых друзей.</p></div><button class="btn soft" data-pet-feed>🍪 Покормить <span class="pet-feed-count"></span></button></div>
+      <div class="grid pet-detail-grid"><div id="pet-page-panel"></div><aside class="card pet-unlocks"><div class="eyebrow">СЛЕДУЮЩИЕ ДРУЗЬЯ</div><h2>Кого можно открыть</h2><p class="sub">Уровни считаются отдельно у каждого питомца. Редким друзьям нужно больше опыта.</p><div id="pet-unlock-list" class="pet-unlock-list"></div></aside></div>
+    </section>
     
     <section class="view" id="profile">
       <div class="heading-row"><div><div class="eyebrow">НАСТРОЙ СВОЁ ПРОСТРАНСТВО</div><h1>Профиль</h1><p class="sub">Измени имя, фото, расписание и внешний вид питомца.</p></div><button class="btn outline" id="sign-out" hidden>Выйти</button></div>
@@ -65,13 +70,14 @@
     <footer class="footer"><span>Темпо помогает организовать учёбу, а не выполняет задания за тебя.</span><span id="sync-label">Данные сохраняются в твоём профиле</span></footer>
   </main>
   <aside class="pet-widget" id="pet-widget" aria-label="Пиксель, виртуальный питомец">
-    <div class="pet-bubble" id="pet-bubble" hidden><div class="pet-bubble-head"><strong id="pet-bubble-name">Пиксель</strong><button type="button" class="pet-bubble-close" id="pet-bubble-close" aria-label="Закрыть">×</button></div><p id="pet-message" aria-live="polite">Привет! Рада тебя видеть.</p><div class="pet-bubble-actions"><button type="button" id="pet-widget-feed">Покормить <span id="pet-feed-limit"></span></button><button type="button" id="pet-widget-play">Играть <span id="pet-play-limit"></span></button></div></div>
-    <button type="button" class="pet-companion" id="pet-companion" aria-label="Поговорить с питомцем" aria-expanded="false"><img id="pet-companion-image" src="assets/pets/cat/neutral.png" alt=""><span class="pet-companion-level" id="pet-companion-level">1</span></button>
+    <div class="pet-bubble" id="pet-bubble" hidden><div class="pet-bubble-head"><strong id="pet-bubble-name">Пиксель</strong><button type="button" class="pet-bubble-close" id="pet-bubble-close" aria-label="Закрыть">×</button></div><p id="pet-message" aria-live="polite">Привет! Рада тебя видеть.</p><div class="pet-bubble-actions"><button type="button" id="pet-widget-feed">Покормить <span id="pet-feed-limit"></span></button><button type="button" id="pet-widget-details">Подробнее</button></div></div>
+    <button type="button" class="pet-companion" id="pet-companion" aria-label="Открыть питомца" aria-expanded="false"><img id="pet-companion-image" src="assets/pets/cat/neutral.png" alt=""><span class="pet-companion-level" id="pet-companion-level">1</span><span class="pet-sleep-z" aria-hidden="true">z&nbsp;z&nbsp;z</span></button>
   </aside>
 
 </div>
 <section class="auth-screen" id="auth-screen" hidden><div class="auth-card"><div class="brand auth-brand"><span class="brandmark">т</span><span>темпо<small>учёба в своём ритме</small></span></div><h1 id="auth-heading">Добро пожаловать</h1><p id="auth-description">Войди, чтобы открыть свой план и питомца.</p><form id="auth-form"><label class="form-label" for="auth-email">Электронная почта</label><input id="auth-email" class="form-control" type="email" autocomplete="email" required><label class="form-label" for="auth-password">Пароль</label><input id="auth-password" class="form-control" type="password" autocomplete="current-password" minlength="8" required><div id="auth-name-wrap" hidden><label class="form-label" for="auth-name">Как тебя называть?</label><input id="auth-name" class="form-control" maxlength="48"></div><div id="auth-error" class="inline-error" hidden></div><button class="btn primary auth-submit" id="auth-submit" type="submit">Войти</button></form><button class="text-link auth-switch" id="auth-switch">Создать аккаунт</button><div class="auth-footnote">Твои задачи и фотографии доступны только в твоём аккаунте.</div></div></section>
 <dialog id="report-dialog" class="modal"><form method="dialog"><button class="modal-x" aria-label="Закрыть">×</button></form><div id="report-modal-content"></div></dialog>
+<dialog id="pet-dialog" class="modal pet-dialog"><form method="dialog"><button class="modal-x" aria-label="Закрыть">×</button></form><div id="pet-dialog-content"></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="app.js" defer></script>
 </body>
